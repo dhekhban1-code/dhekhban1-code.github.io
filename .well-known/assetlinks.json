@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.dhekhban1code.dailyverse",
+    "sha256_cert_fingerprints": ["A8:FA:AE:30:D6:9A:40:90:E1:5E:7D:DA:34:43:4B:77:B6:CB:9E:BA:6C:43:4D:42:BF:89:4A:81:05:57:33:17"]
+  }
+}]
