@@ -1,0 +1,18 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily Verse and Prayer</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1f3a5f">
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#f7f3ea;color:#1f2a37}
+main{max-width:480px;margin:auto;padding:24px}h1{color:#1f3a5f;font-size:1.5rem}
+.c{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 8px #0001}
+#t{font:1.35rem/1.6 Georgia,serif}button{width:100%;padding:14px;margin-top:8px;border:0;border-radius:12px;background:#1f3a5f;color:#fff;font-size:1rem}</style></head>
+<body><main><h1>Daily Verse &amp; Prayer</h1><div id="d"></div>
+<div class="c"><p id="t"></p><b id="r"></b> (KJV)</div><div class="c"><b>Prayer</b><p id="p"></p></div>
+<button id="n">Read another</button><button id="s">Share</button></main>
+<script>const V=[{"r": "John 3:16", "t": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.", "p": "Thank You, Lord, for loving me. Help me share that love today."}, {"r": "Psalm 23:1", "t": "The LORD is my shepherd; I shall not want.", "p": "Lord, lead me today and help me trust Your care."}, {"r": "Philippians 4:13", "t": "I can do all things through Christ which strengtheneth me.", "p": "Jesus, give me strength for what is in front of me."}, {"r": "Proverbs 3:5", "t": "Trust in the LORD with all thine heart; and lean not unto thine own understanding.", "p": "Father, I bring You my questions. Teach me to trust You."}, {"r": "Psalm 46:1", "t": "God is our refuge and strength, a very present help in trouble.", "p": "God, be my safe place when the day feels heavy."}, {"r": "Matthew 11:28", "t": "Come unto me, all ye that labour and are heavy laden, and I will give you rest.", "p": "Lord, I am tired. Give me Your rest."}, {"r": "Psalm 118:24", "t": "This is the day which the LORD hath made; we will rejoice and be glad in it.", "p": "Thank You for today. Help me see Your goodness in it."}],now=new Date();
+let i=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)%V.length;
+const $=x=>document.getElementById(x);
+function show(){for(const k of ["t","r","p"])$(k).textContent=V[i][k]}
+$("d").textContent=now.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+$("n").onclick=()=>{i=(i+1)%V.length;show()};
+$("s").onclick=async()=>{const s=V[i].t+" - "+V[i].r;try{if(navigator.share)await navigator.share({text:s});else{await navigator.clipboard.writeText(s);$("s").textContent="Copied"}}catch(e){}};
+show();if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");</script></body></html>
